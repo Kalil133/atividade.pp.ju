@@ -1,21 +1,21 @@
 <?php
-require_once "controllers/TarefaController.php";
+require_once "controllers/GerenciadorTarefas.php";
 
-$controller = new TarefaController();
-$acao = $_GET['acao'] ?? 'listar';
-$id = $_GET['id'] ?? null;
+$controlador = new GerenciadorTarefas();
+$acao = $_GET['acao'] ?? 'exibirLista';
+$codigo = $_GET['codigo'] ?? null;
 
 switch ($acao) {
-    case 'criar':
-        $controller->criar();
+    case 'novoFormulario':
+        $controlador->novoFormulario();
         break;
-    case 'salvar':
-        $controller->salvar();
+    case 'registrar':
+        $controlador->registrar();
         break;
-    case 'concluir':
-        $controller->concluir($id);
+    case 'finalizar':
+        $controlador->finalizar($codigo);
         break;
     default:
-        $controller->listar();
+        $controlador->exibirLista();
         break;
 }
